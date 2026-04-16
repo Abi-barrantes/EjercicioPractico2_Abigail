@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Resultados')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="container my-4">
+    <h2><i class="bi bi-search"></i> <span th:text="${titulo}">Resultados</span></h2>
+    <a th:href="@{/consultas}" class="btn btn-secondary mb-3">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div th:if="${#lists.isEmpty(resultados)}" class="alert alert-info">
+                No se encontraron resultados.
+            </div>
+            <table class="table table-hover" th:unless="${#lists.isEmpty(resultados)}">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID</th><th>Nombre</th><th>Descripción</th>
+                        <th>Fecha</th><th>Capacidad</th><th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="ev : ${resultados}">
+                        <td th:text="${ev.id}"></td>
+                        <td th:text="${ev.nombre}"></td>
+                        <td th:text="${ev.descripcion}"></td>
+                        <td th:text="${ev.fecha}"></td>
+                        <td th:text="${ev.capacidad}"></td>
+                        <td>
+                            <span th:class="${ev.activo} ? 'badge bg-success' : 'badge bg-secondary'"
+                                  th:text="${ev.activo} ? 'Activo' : 'Inactivo'"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

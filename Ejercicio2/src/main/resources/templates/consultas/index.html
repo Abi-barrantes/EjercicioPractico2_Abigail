@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Consultas')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="container my-4">
+    <h2><i class="bi bi-search"></i> Consultas Avanzadas</h2>
+    <p class="text-muted">Total de eventos activos: <strong th:text="${totalActivos}"></strong></p>
+
+    <div class="row g-4 mt-2">
+        <!-- Por estado -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Por Estado</h6>
+                    <form th:action="@{/consultas/porEstado}" method="get">
+                        <select name="activo" class="form-select mb-2">
+                            <option value="true">Activos</option>
+                            <option value="false">Inactivos</option>
+                        </select>
+                        <button class="btn btn-primary w-100">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Por nombre -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Por Nombre</h6>
+                    <form th:action="@{/consultas/porNombre}" method="get">
+                        <input type="text" name="texto" class="form-control mb-2" placeholder="Ej: Taller"/>
+                        <button class="btn btn-primary w-100">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Por fechas -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Por Rango de Fechas</h6>
+                    <form th:action="@{/consultas/porFechas}" method="get">
+                        <input type="date" name="inicio" class="form-control mb-2"/>
+                        <input type="date" name="fin" class="form-control mb-2"/>
+                        <button class="btn btn-primary w-100">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Usuarios por rol -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Usuarios por Rol</h6>
+                    <form th:action="@{/consultas/usuariosPorRol}" method="get">
+                        <select name="rolId" class="form-select mb-2">
+                            <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}"></option>
+                        </select>
+                        <button class="btn btn-primary w-100">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
